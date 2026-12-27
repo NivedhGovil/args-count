@@ -5,15 +5,35 @@ A lightweight Python command-line utility that counts how often each word appear
 
 ## Try it
 
-Go to https://pypi.org/project/args-count/ or https://github.com/NivedhGovil/args-count/releases/tag/v0.1.1
+Install from PyPI:
+
+```bash
+python -m pip install --upgrade args-count
+```
+
+Then run either:
+
+```bash
+args-count -i hello hi Hello
+args_count -i hello hi Hello
+python -m args_count -i hello hi Hello
+```
+
+The hyphenated command is the recommended name. The underscored command and
+`python -m args_count` are compatibility options.
+
 ## Requirements
 
 - Python 3.8+ 
 
+If a pip-installed console command is not found on Windows or macOS/Linux,
+make sure the Python Scripts directory is on `PATH`, or use
+`python -m args_count` instead.
+
 ## Usage
 
 ```bash
-args-count.py [-h] [-i] words [words ...]
+args-count [-h] [-i] [-r] [--json] [--a] words [words ...]
 ```
 
 ### Arguments & Flags
@@ -33,7 +53,7 @@ args-count.py [-h] [-i] words [words ...]
 ### 1. Case-sensitive counting (default)
 
 ```bash
-python word_tally.py apple banana Apple cherry banana apple
+args-count apple banana Apple cherry banana apple
 ```
 
 Output:
@@ -48,7 +68,7 @@ Output:
 ### 2. Case-insensitive counting with `-i`
 
 ```bash
-python word_tally.py -i apple banana Apple cherry banana apple
+args-count -i apple banana Apple cherry banana apple
 ```
 
 Output:
@@ -62,7 +82,7 @@ Output:
 ### Descending sort with -r and distinct count with --a
 
 ```
-python args_count.py -i -r --a apple banana Apple cherry banana apple
+args-count -i -r --a apple banana Apple cherry banana apple
 ```
 
 Output:
@@ -75,7 +95,7 @@ Output:
 ### JSON output with --json
 
 ```bash
-python args_count.py -i --json apple banana Apple cherry banana apple
+args-count -i --json apple banana Apple cherry banana apple
 ```
 Output: 
 ```json

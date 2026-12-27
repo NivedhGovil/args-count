@@ -27,6 +27,7 @@ Author-info = "https://nivedhgovil.vercel.app"
 
 [project.scripts]
 args-count = "args_count.args_count:main"
+args_count = "args_count.args_count:main"
 
 
 [tool.setuptools.packages.find]

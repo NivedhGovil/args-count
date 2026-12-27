@@ -1,2 +1,3 @@
 [console_scripts]
+args-count = args_count.args_count:main
 args_count = args_count.args_count:main

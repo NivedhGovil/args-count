@@ -2,6 +2,7 @@ LICENSE.md
 README.md
 pyproject.toml
 src/args_count/__init__.py
+src/args_count/__main__.py
 src/args_count/args_count.py
 src/args_count.egg-info/PKG-INFO
 src/args_count.egg-info/SOURCES.txt
