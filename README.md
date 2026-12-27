@@ -1,79 +1,88 @@
 # args-count
 
-A lightweight Python command-line utility that counts how often each word appears in the arguments passed to it and prints the results sorted from lowest to highest frequency.
+`args-count` is a lightweight command-line tool that counts the occurrences of
+words passed as arguments. By default, it sorts results from the lowest
+frequency to the highest.
 
+## Installation
 
-## Install
+### Recommended: pipx
 
-For a command-line app, install with [pipx](https://pipx.pypa.io/stable/installation/).
-It creates an isolated environment and exposes the command through its app directory:
+For a command-line application, [pipx](https://pipx.pypa.io/stable/installation/)
+installs the package in an isolated environment and makes its command available
+on your `PATH`:
 
-```bash
+```powershell
 pipx ensurepath
 pipx install args-count
 ```
 
-Restart your terminal if `pipx ensurepath` updated your `PATH`, then run:
+If `pipx ensurepath` updates your `PATH`, open a new terminal before running
+`args-count`.
 
-```bash
-args-count -i hello hi Hello
-```
+### Install with pip
 
-To install with pip instead, use:
-
-```bash
+```powershell
 python -m pip install --upgrade args-count
 python -m args_count -i hello hi Hello
 ```
 
-The `python -m` form does not depend on the installed command being on `PATH`.
-For the `args-count` or `args_count` commands to work, the installer's scripts
-directory must be on `PATH`. This is controlled by the user's Python and shell
-configuration, so a Python package cannot guarantee those commands are
-available in every terminal without that setup.
+Using `python -m args_count` avoids relying on the installed command being on
+your `PATH`. To run `args-count` (or `args_count`) directly after installing
+with pip, Python's scripts directory must be on your `PATH`. On Windows, if
+PowerShell says the command is not recognized, find that directory with:
+
+```powershell
+python -c "import sysconfig; print(sysconfig.get_path('scripts', 'nt_user'))"
+```
+
+Add the displayed directory to your user `PATH`, then open a new terminal.
+Alternatively, keep using `python -m args_count`.
 
 ## Requirements
 
-- Python 3.8+ 
+- Python 3.8 or later
 
 ## Usage
 
-```bash
-args-count [-h] [-i] [-r] [--json] [--a] words [words ...]
+```text
+args-count [OPTIONS] WORD [WORD ...]
 ```
 
-### Arguments & Flags
+| Option | Description |
+| --- | --- |
+| `-i`, `--ignore-case` | Ignore letter case when counting words. |
+| `-r`, `--reverse` | Sort from highest frequency to lowest. |
+| `--json` | Print the counts as formatted JSON. |
+| `--a` | Print the number of distinct words after the counts. |
+| `-h`, `--help` | Show help and exit. |
 
-| Flag / Argument | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `words` | `str` (1 or more) | Yes | One or more words to count. |
-| `-i`, `--ignore-case` | Flag (`store_true`) | No | Ignore letter case by converting words to lowercase before counting. |
-| `-r`, `--reverse` | Flag (`store_true`) | No | Sort in descending order (highest to lowest count) instead of ascending. |
-| `--json` | Flag (`store_true`) | No | Print the sorted word counts as formatted JSON. |
-| `--a` | Flag (`store_true`) | No | Print the number of distinct words after the output. |
-| `-h`, `--help` | Flag | No | Show help message and exit. |
+Words are case-sensitive by default. Words with the same frequency remain in
+the order they were first encountered.
 
+If you installed with pip and the `args-count` command is not on your `PATH`,
+replace `args-count` in the examples below with `python -m args_count`.
 
 ## Examples
 
-### 1. Case-sensitive counting (default)
+### Count words (case-sensitive)
 
-```bash
+```text
 args-count apple banana Apple cherry banana apple
 ```
 
 Output:
 
 ```text
-1 banana
-1 cherry
 1 Apple
+1 cherry
+2 banana
 3 apple
 ```
 
-### 2. Case-insensitive counting with `-i`
+### Ignore case
 
-```bash
+```text
 args-count -i apple banana Apple cherry banana apple
 ```
 
@@ -85,25 +94,29 @@ Output:
 3 apple
 ```
 
-### Descending sort with -r and distinct count with --a
+### Reverse the order and show the distinct-word count
 
-```
+```text
 args-count -i -r --a apple banana Apple cherry banana apple
 ```
 
 Output:
-```
+
+```text
 3 apple
 2 banana
 1 cherry
+3
 ```
 
-### JSON output with --json
+### Print JSON
 
-```bash
+```text
 args-count -i --json apple banana Apple cherry banana apple
 ```
-Output: 
+
+Output:
+
 ```json
 {
   "cherry": 1,
@@ -112,8 +125,6 @@ Output:
 }
 ```
 
-----
+## Screenshot
 
-<img width="2240" height="961" alt="image" src="https://github.com/user-attachments/assets/931f72f7-eddb-4817-9e98-2990777044a2" />
-
-
+<img width="2240" height="961" alt="args-count command-line screenshot" src="https://github.com/user-attachments/assets/931f72f7-eddb-4817-9e98-2990777044a2" />
