@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "args-count"
-version = "0.1.1"
+version = "0.1.2"
 authors = [{name = "Nivedh Govil"}]
 description = "A lightweight Python command-line utility that counts how often each word appears in the arguments passed to it and prints the results sorted from lowest to highest frequency."
 readme = "README.md"
@@ -24,3 +24,11 @@ classifiers = [
 Homepage = "https://github.com/NivedhGovil/args-count/blob/main/README.md"
 Documentation = "https://github.com/NivedhGovil/args-count/blob/main/README.md"
 Author-info = "https://nivedhgovil.vercel.app"
+
+[project.scripts]
+args-count = "args_count.args_count:main"
+
+
+[tool.setuptools.packages.find]
+where = ["src"]
+

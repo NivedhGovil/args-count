@@ -15,11 +15,17 @@ Classifier: Topic :: Software Development :: Libraries :: Python Modules
 Classifier: Topic :: Utilities
 Requires-Python: >=3.8
 Description-Content-Type: text/markdown
+License-File: LICENSE.md
+Dynamic: license-file
 
 # args-count
 
 A lightweight Python command-line utility that counts how often each word appears in the arguments passed to it and prints the results sorted from lowest to highest frequency.
 
+
+## Try it
+
+Go to https://pypi.org/project/args-count/ or https://github.com/NivedhGovil/args-count/releases/tag/v0.1.1
 ## Requirements
 
 - Python 3.8+ 
@@ -99,5 +105,9 @@ Output:
   "apple": 3
 }
 ```
+
+----
+
+<img width="2240" height="961" alt="image" src="https://github.com/user-attachments/assets/931f72f7-eddb-4817-9e98-2990777044a2" />
 
 
