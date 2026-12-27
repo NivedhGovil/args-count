@@ -23,32 +23,38 @@ Dynamic: license-file
 A lightweight Python command-line utility that counts how often each word appears in the arguments passed to it and prints the results sorted from lowest to highest frequency.
 
 
-## Try it
+## Install
 
-Install from PyPI:
+For a command-line app, install with [pipx](https://pipx.pypa.io/stable/installation/).
+It creates an isolated environment and exposes the command through its app directory:
 
 ```bash
-python -m pip install --upgrade args-count
+pipx ensurepath
+pipx install args-count
 ```
 
-Then run either:
+Restart your terminal if `pipx ensurepath` updated your `PATH`, then run:
 
 ```bash
 args-count -i hello hi Hello
-args_count -i hello hi Hello
+```
+
+To install with pip instead, use:
+
+```bash
+python -m pip install --upgrade args-count
 python -m args_count -i hello hi Hello
 ```
 
-The hyphenated command is the recommended name. The underscored command and
-`python -m args_count` are compatibility options.
+The `python -m` form does not depend on the installed command being on `PATH`.
+For the `args-count` or `args_count` commands to work, the installer's scripts
+directory must be on `PATH`. This is controlled by the user's Python and shell
+configuration, so a Python package cannot guarantee those commands are
+available in every terminal without that setup.
 
 ## Requirements
 
 - Python 3.8+ 
-
-If a pip-installed console command is not found on Windows or macOS/Linux,
-make sure the Python Scripts directory is on `PATH`, or use
-`python -m args_count` instead.
 
 ## Usage
 
