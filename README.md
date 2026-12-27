@@ -1,29 +1,12 @@
 # args-count
 
-`args-count` is a lightweight command-line tool that counts the occurrences of
-words passed as arguments. By default, it sorts results from the lowest
-frequency to the highest.
+A lightweight Python command-line utility that counts how often each word appears in the arguments passed to it and prints the results sorted from lowest to highest frequency.
 
-## Installation
-
-### Recommended: pipx
-
-For a command-line application, [pipx](https://pipx.pypa.io/stable/installation/)
-installs the package in an isolated environment and makes its command available
-on your `PATH`:
-
-```powershell
-pipx ensurepath
-pipx install args-count
-```
-
-If `pipx ensurepath` updates your `PATH`, open a new terminal before running
-`args-count`.
 
 ### Install with pip
 
 ```powershell
-python -m pip install --upgrade args-count
+python -m pip install args-count
 python -m args_count -i hello hi Hello
 ```
 
@@ -46,7 +29,7 @@ Alternatively, keep using `python -m args_count`.
 ## Usage
 
 ```text
-args-count [OPTIONS] WORD [WORD ...]
+python -m args_count [-h] [-i] [ -- json] [-r] [ -- a] words [words ... ]
 ```
 
 | Option | Description |
@@ -60,15 +43,14 @@ args-count [OPTIONS] WORD [WORD ...]
 Words are case-sensitive by default. Words with the same frequency remain in
 the order they were first encountered.
 
-If you installed with pip and the `args-count` command is not on your `PATH`,
-replace `args-count` in the examples below with `python -m args_count`.
+
 
 ## Examples
 
 ### Count words (case-sensitive)
 
 ```text
-args-count apple banana Apple cherry banana apple
+python -m args-count apple banana Apple cherry banana apple
 ```
 
 Output:
@@ -83,7 +65,7 @@ Output:
 ### Ignore case
 
 ```text
-args-count -i apple banana Apple cherry banana apple
+python -m  args-count -i apple banana Apple cherry banana apple
 ```
 
 Output:
@@ -97,7 +79,7 @@ Output:
 ### Reverse the order and show the distinct-word count
 
 ```text
-args-count -i -r --a apple banana Apple cherry banana apple
+python -m  args-count -i -r --a apple banana Apple cherry banana apple
 ```
 
 Output:
@@ -112,7 +94,7 @@ Output:
 ### Print JSON
 
 ```text
-args-count -i --json apple banana Apple cherry banana apple
+python -m  args-count -i --json apple banana Apple cherry banana apple
 ```
 
 Output:
@@ -127,4 +109,5 @@ Output:
 
 ## Screenshot
 
-<img width="2240" height="961" alt="args-count command-line screenshot" src="https://github.com/user-attachments/assets/931f72f7-eddb-4817-9e98-2990777044a2" />
+<img width="2038" height="814" alt="image" src="https://github.com/user-attachments/assets/0864878c-ded9-42d7-8706-d535ebf80524" />
+
