@@ -111,6 +111,8 @@ Output:
 
 Available on [PyPi](https://pypi.org/project/args-count/)
 
+View it on the gallery of [HackClub's TTY YSWS](https://tty.hackclub.com/gallery)
+
 ## Screenshot
 
 <img width="2038" height="814" alt="image" src="https://github.com/user-attachments/assets/0864878c-ded9-42d7-8706-d535ebf80524" />
